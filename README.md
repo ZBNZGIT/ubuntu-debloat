@@ -3,6 +3,8 @@
 **Strip snaps, telemetry and upsells from Ubuntu, switch to Mozilla's apt Firefox, and tidy up the GNOME desktop with one script.**
  
 > ⚠️ **This script is destructive.** It removes every snap on the system and deletes their data. Read it before you run it, and back up anything you need first.
+
+<img width="3440" height="1440" alt="image" src="https://github.com/user-attachments/assets/c40b7fc0-62dc-4e88-b745-9b0f4a9ebe47" />
  
 ## Quick start
  
@@ -12,7 +14,6 @@ cd ubuntu-debloat
 chmod +x ubuntu-debloat.sh
 ./ubuntu-debloat.sh
 ```
-<img width="3440" height="1440" alt="image" src="https://github.com/user-attachments/assets/c40b7fc0-62dc-4e88-b745-9b0f4a9ebe47" />
 
 The script clears the screen, lists what it's about to do, and waits for you to type `yes` before changing anything. Each step then prints a header so you can follow along, and at the end it asks whether you want to reboot.
  
