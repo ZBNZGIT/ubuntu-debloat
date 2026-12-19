@@ -1,12 +1,23 @@
 # Ubuntu Debloat
  
-A single script that strips snaps, telemetry and upsells from a fresh Ubuntu install, replaces the snap version of Firefox with Mozilla's official apt package, and tidies up the GNOME desktop.
+**Strip snaps, telemetry and upsells from Ubuntu, switch to Mozilla's apt Firefox, and tidy up the GNOME desktop with one script.**
  
 > ⚠️ **This script is destructive.** It removes every snap on the system and deletes their data. Read it before you run it, and back up anything you need first.
  
+## Quick start
+ 
+```bash
+git clone https://github.com/ZBNZGIT/ubuntu-debloat.git
+cd ubuntu-debloat
+chmod +x ubuntu-debloat.sh
+./ubuntu-debloat.sh
+```
+ 
+The script clears the screen, lists what it's about to do, and waits for you to type `yes` before changing anything. Each step then prints a header so you can follow along, and at the end it asks whether you want to reboot.
+ 
 ## What it does
  
-**System cleanup**
+### System cleanup
  
 - Opts out of `ubuntu-report` telemetry
 - Removes all installed snaps, then purges `snapd` and deletes its leftover directories (`~/snap`, `/var/snap`, `/var/lib/snapd`, and so on)
@@ -15,22 +26,22 @@ A single script that strips snaps, telemetry and upsells from a fresh Ubuntu ins
 - Disables MOTD news and the Ubuntu Pro upsell
 - Removes Calculator, Characters and Help (`gnome-calculator`, `gnome-characters`, `yelp`)
  
-**Firefox**
+### Firefox
  
 - Adds Mozilla's official apt repository and verifies the signing key's fingerprint before trusting it
 - Pins the Mozilla repo so apt prefers it over Ubuntu's snap-wrapper package
 - Installs Firefox from apt and allows `unattended-upgrades` to keep it updated
 - Installs `fwupd` (the command-line firmware updater) and `gnome-shell-extensions`
  
-**GNOME desktop** (only runs inside a desktop session)
+### GNOME desktop
+ 
+These run only inside a desktop session.
  
 - Limits the desktop to a single fixed workspace
 - Hides the home folder icon on the desktop
 - Unpins all favorite apps
 - Disables Ubuntu Dock
 - Installs and enables [Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/) and Multi Monitor Bar using `gnome-extensions-cli`
- 
-At the end, it asks whether you want to reboot.
  
 ## Requirements
  
@@ -39,18 +50,7 @@ At the end, it asks whether you want to reboot.
 - An internet connection
 - For the desktop settings, run the script from a terminal inside your logged-in desktop session, not over SSH. If no desktop session is found, that step is skipped and everything else still runs.
  
-## Usage
- 
-```bash
-git clone https://github.com/<your-username>/ubuntu-debloat.git
-cd ubuntu-debloat
-chmod +x ubuntu-debloat.sh
-./ubuntu-debloat.sh
-```
- 
-The script clears the screen, lists what it's about to do, and waits for you to type `yes` before making any changes. Each step then prints a header so you can see what's happening.
- 
-### Options
+## Options
  
 | Flag | Effect |
 | --- | --- |
@@ -65,7 +65,7 @@ The script clears the screen, lists what it's about to do, and waits for you to 
  
 ## Customizing
  
-The script is a plain bash file with one numbered section per task, so removing a section you don't want is just a matter of deleting it:
+The script is a plain bash file with one numbered section per task, so removing a section you don't want is just a matter of deleting it.
  
 - **Packages to remove:** edit the `apt purge` lines in steps 6 and 6b.
 - **Extensions to install:** edit the `EXTENSIONS` array in step 9. Use the extension's UUID, which is shown on its page at [extensions.gnome.org](https://extensions.gnome.org) and in the GNOME Extensions app.
@@ -79,6 +79,10 @@ Most changes can be reversed by hand, but the snap data deletion cannot.
 - Switch back to Ubuntu's Firefox package: remove `/etc/apt/sources.list.d/mozilla.sources` and `/etc/apt/preferences.d/mozilla`, then reinstall Firefox
 - Re-enable the dock: `gnome-extensions enable ubuntu-dock@ubuntu.com`
 - Restore dynamic workspaces: `gsettings set org.gnome.mutter dynamic-workspaces true`
+ 
+## Contributing
+ 
+Issues and pull requests are welcome. If something breaks on your Ubuntu version, open an issue with the version number and the step where it failed.
  
 ## Disclaimer
  
