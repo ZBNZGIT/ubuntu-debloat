@@ -12,7 +12,8 @@ cd ubuntu-debloat
 chmod +x ubuntu-debloat.sh
 ./ubuntu-debloat.sh
 ```
- 
+<img width="3440" height="1440" alt="image" src="https://github.com/user-attachments/assets/c40b7fc0-62dc-4e88-b745-9b0f4a9ebe47" />
+
 The script clears the screen, lists what it's about to do, and waits for you to type `yes` before changing anything. Each step then prints a header so you can follow along, and at the end it asks whether you want to reboot.
  
 ## What it does
@@ -79,11 +80,3 @@ Most changes can be reversed by hand, but the snap data deletion cannot.
 - Switch back to Ubuntu's Firefox package: remove `/etc/apt/sources.list.d/mozilla.sources` and `/etc/apt/preferences.d/mozilla`, then reinstall Firefox
 - Re-enable the dock: `gnome-extensions enable ubuntu-dock@ubuntu.com`
 - Restore dynamic workspaces: `gsettings set org.gnome.mutter dynamic-workspaces true`
- 
-## Contributing
- 
-Issues and pull requests are welcome. If something breaks on your Ubuntu version, open an issue with the version number and the step where it failed.
- 
-## Disclaimer
- 
-This script is provided as is, with no warranty. It changes system packages and settings, so use it at your own risk, and preferably on a fresh install or a machine you can restore.
